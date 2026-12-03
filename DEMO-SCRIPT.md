@@ -3,6 +3,13 @@ real terminal recording per this script, mint used:
 `38M2z4UCfZEkUHFzD48vhKQhFhNyRGto8pZbLjNipump`). See `SUBMISSION-DRAFT.md`
 for the paste-ready link.
 
+**Update, 2026-12-04**: the trade counts spoken below (12 trades, 16.7%
+win rate, 156 rejections) are exactly what the video shows and real as of
+the recording — unchanged here, since the video itself can't be edited
+after the fact. The bot has since closed 2 more real trades (both
+losses); current totals are 14 trades / 2 wins / 14.3% / 191 rejections —
+see `stats/real-trade-history.md` and `stats/safety-gate-activity.md`.
+
 # Demo video script (terminal recording, no face needed, ~90-120s)
 
 Goal: show the real signal pipeline running against a real live token, and

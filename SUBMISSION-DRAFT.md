@@ -9,7 +9,7 @@ memetrader
 A real, live, autonomous Solana meme-coin trading bot (running since
 Nov 11 on real money) — its real risk-gated signal stack, a tested direct
 integration with CoinGecko's Onchain DEX & Pools API, and its honest,
-unfiltered real trade history (12 trades, 2 wins, 10 losses).
+unfiltered real trade history (14 trades, 2 wins, 12 losses).
 
 ## Track: Trading (primary)
 
@@ -41,8 +41,8 @@ rule engine "AI" when judges are specifically checking for that.
   and zero trade-execution path (see the README's "why the live bot's own
   source isn't pasted in verbatim" section).
 - **No backtest is presented as a live result anywhere in this
-  submission.** The 16.7% real win rate and the real -0.027 SOL net on the
-  4 fully-confirmed trades are reported as-is, not smoothed over.
+  submission.** The 14.3% real win rate and the real -0.0354 SOL net on
+  the 6 fully-confirmed trades are reported as-is, not smoothed over.
 
 ## Team members' X handles
 
@@ -64,12 +64,23 @@ https://github.com/caelum0x42-lab/memetrader/blob/main/assets/demo.mp4
 link, same content: https://github.com/caelum0x42-lab/memetrader/raw/main/assets/demo.mp4)
 
 What it shows, in order: `README.md`'s real opening section; the full real
-12-trade closed-trade table from `stats/real-trade-history.md` (2 wins, 10
-losses, 16.7% win rate, stated as-is); a live CLI run
-(`node dist/cli.js <mint>`) against a real, currently-trading Solana mint
-(`38M2z4UCfZEkUHFzD48vhKQhFhNyRGto8pZbLjNipump`, symbol JIMMY, picked live
-off GeckoTerminal's trending-pools endpoint right before recording) showing
-the real rugCheck/athGate/social JSON report; `npm run test:live` passing
-3/3 against CoinGecko's real Onchain DEX & Pools API with no mocks; `npm
-test` passing all 15 mocked logic tests; and `stats/safety-gate-activity.md`
-(156 real rejections against 12 real trades taken). Ends on the repo URL.
+12-trade closed-trade table from `stats/real-trade-history.md` as it stood
+at recording time (2 wins, 10 losses, 16.7% win rate, stated as-is); a live
+CLI run (`node dist/cli.js <mint>`) against a real, currently-trading
+Solana mint (`38M2z4UCfZEkUHFzD48vhKQhFhNyRGto8pZbLjNipump`, symbol JIMMY,
+picked live off GeckoTerminal's trending-pools endpoint right before
+recording) showing the real rugCheck/athGate/social JSON report; `npm run
+test:live` passing 3/3 against CoinGecko's real Onchain DEX & Pools API
+with no mocks; `npm test` passing all 15 mocked logic tests; and
+`stats/safety-gate-activity.md` (156 real rejections against 12 real
+trades taken, also as it stood at recording time). Ends on the repo URL.
+
+**Numbers have moved since recording, honestly, not favorably**: the bot
+kept trading in the background and closed 2 more real round trips after
+the video was recorded (both losses — q/acc and QEPE). The live,
+up-to-date totals as of 2026-12-04 are **14 scored closed trades, 2 wins,
+12 losses (14.3%)**, net **-0.0354 SOL** across 6 fully-confirmed
+AUTO-mode trades, and **191 real rejections** — see
+`stats/real-trade-history.md` and `stats/safety-gate-activity.md` for the
+current figures. The video is not re-recorded for every new trade; it
+stands as a real, unedited capture of the bot at that moment.

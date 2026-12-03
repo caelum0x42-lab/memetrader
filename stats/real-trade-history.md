@@ -48,13 +48,24 @@ line in `bot.log`, in order:
 | 10 | 2026-12-01 | SICLA | TPSMALL (AUTO) | x1.15 | 0.0576 | **Win** |
 | 11 | 2026-12-01 | cleudia | STOP (AUTO) | x0.70 | 0.0349 | Loss |
 | 12 | 2026-12-01 | RIPBUFFET | STOP (AUTO) | x0.43 | 0.0214 | Loss |
+| 13 | 2026-12-03 | q/acc | STOP (AUTO) | x0.69 | 0.0172 | Loss |
+| 14 | 2026-12-03 | QEPE | EXIT-RUG (AUTO, liq -96%) | — | 0.0244 | Loss |
 
-**Win rate across all 12 logged closes: 2/12 = 16.7%.**
+**Win rate across all 14 logged closes: 2/14 = 14.3%.**
+
+*(Rows 13-14 added 2026-12-04: two more real AUTO-mode round trips closed
+since this file was first written on 2026-12-03 — the bot kept trading in
+the background. q/acc hit its stop-loss; QEPE's position was dumped by the
+`EXIT-RUG` branch after its pool lost 96% of its liquidity in one cycle
+[$38,274 → $1,432] — a real liquidity-pull event, not an ordinary
+stop/take-profit exit, so it has no logged ratio.)*
 
 Three additional positions — SNACC (2026-11-11), NIO (2026-11-13), and a
 second FOOD position (2026-11-13, distinct from row 7 above) — show a
 `CLOSED` line (token balance reached zero) with **no exit ratio or SOL
-amount logged**. The bot only logs `CLOSED` without a multiple when a
+amount logged**. (Unrelated to rows 13-14 above, which do have logged `SOL out` values —
+QEPE's `EXIT-RUG` line logs the SOL out but not a ratio.) The bot only
+logs `CLOSED` without a multiple when a
 position's balance goes to zero through a path other than its own `sell()`
 call (e.g. the position was fully wiped before the exit loop's next
 60-second cycle ran, or a rug set the balance to effectively zero). These
@@ -78,7 +89,14 @@ so the real net SOL P&L is exact, not derived:
 | SICLA | 0.0500 | 0.0576 | **+0.0076** | Win |
 | cleudia | 0.0500 | 0.0349 | **-0.0151** | Loss |
 | RIPBUFFET | 0.0500 | 0.0214 | **-0.0286** | Loss |
-| **Net (these 4 AUTO trades)** | | | **-0.0270 SOL (≈ -$1.81 at $66.90/SOL)** | 2 win / 2 loss (50%) |
+| q/acc | 0.0250 (halved, 1 insider net) | 0.0172 | **-0.0078** | Loss |
+| QEPE | 0.0250 (halved, 1 insider net) | 0.0244 | **-0.0006** | Loss |
+| **Net (these 6 AUTO trades)** | | | **-0.0354 SOL (≈ -$2.37 at $66.90/SOL)** | 2 win / 4 loss (33.3%) |
+
+(q/acc and QEPE entries are logged at **0.025 SOL**, not the full 0.05 SOL
+— `newPositionSol()`'s graded insider-network rule halves size when
+exactly 1-2 insider/bundler networks are detected; both `PROPOSE` lines
+log `nets 1 [HALVED]`, confirmed in `bot.log`.)
 
 For the 7 trades that predate the approval-mode ledger (rows 1-7 above —
 the original fully-autonomous-loop era, 2026-11-11 to 2026-11-18), there is
@@ -100,6 +118,16 @@ approved` step only logs the mint, not the SOL amount added). Rather than
 guess, this is reported as an open data-quality note, and HOGE's SOL P&L is
 excluded from every aggregate above.
 
+## Live balance, re-checked 2026-12-04 (read-only RPC, no trade made)
+
+A fresh `getBalance` call to `api.mainnet-beta.solana.com` against the
+same wallet address, run while updating this file, returned **97,607,577
+lamports = 0.097607577 SOL** — matching the bot's own `STATUS cash 0.0976`
+line exactly (no drift between the chain and the bot's internal ledger).
+This is lower than the 0.10911175 SOL figure quoted above from
+2026-12-03 because of the two additional real losing trades (q/acc,
+QEPE) added as rows 13-14 above, not because of any discrepancy.
+
 ## Everything is independently checkable
 
 Every mint and transaction signature above resolves on a public Solana
@@ -108,13 +136,15 @@ explorer, e.g.:
 - Santaball buy: `https://solscan.io/tx/4EfqLvazqBaBvg39mrPynYbxnc2girXgJPtjxcQRthguj3VTEa9L2yAsehdqdBwcDtUiw1SgcbjrNmkLtpTerCEP`
 - Santaball sell: `https://solscan.io/tx/3MZRHHQyNbkzodTT4GZiYy8ZYi3HiH3aCk5RdoQiuseTUqE688UtZRw8USRyY2ECcwkheTbV88oqD1nUH8z69piq`
 - SICLA buy: `https://solscan.io/tx/73YHRXM8qtDMRmTGkDuD3pL8DDLG6KG6dpzDGZM1nLL6Cy2zjqfASiKXrNxcjc5AoxL4mZPmxLg9HV7WhkETRZg`
+- q/acc sell: `https://solscan.io/tx/D4DTAfypE3fAnDdj2JXQV3Jor2sqvqaRqPi5jPzJG55Jn64yYeMvPXjaEXEL7RQAuNFfcJihsrGJWQp4LFrKAbj`
+- QEPE sell (EXIT-RUG): `https://solscan.io/tx/PXj3aX1cThEAeFtwnndp8Lb8yQUCrPu5X4ym4VJ7v8FV2pCfmWa6ybUzyUsHZxDbyu5oEq4QQtgjoyCX4SqGG1u`
 - Wallet address (all activity): `https://solscan.io/account/Hg5wCc2RCuYNS21inM7zyqk89buyms4b76wTNcqGw1mH`
 
 ## Honest summary
 
 This is a small, real, mostly-losing trading bot so far: 2 real wins out of
-12 scored closes, and the 4 fully-confirmed AUTO-mode round-trips net
--0.027 SOL. The point of this submission is not to claim the bot is
+14 scored closes, and the 6 fully-confirmed AUTO-mode round-trips net
+-0.0354 SOL. The point of this submission is not to claim the bot is
 profitable — it currently is not — but to show a real, live, risk-gated
 autonomous agent trading real money on Solana, with a transparent signal
 stack that leans directly on CoinGecko's Onchain DEX & Pools API, and a

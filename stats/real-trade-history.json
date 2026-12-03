@@ -16,19 +16,26 @@
     { "symbol": "Santaball", "dateUtc": "2026-11-27", "exitReason": "TPSMALL_AUTO", "ratio": 1.18, "solOut": 0.0591, "solIn": 0.05, "entryBasis": "confirmed" },
     { "symbol": "SICLA", "dateUtc": "2026-12-01", "exitReason": "TPSMALL_AUTO", "ratio": 1.15, "solOut": 0.0576, "solIn": 0.05, "entryBasis": "confirmed" },
     { "symbol": "cleudia", "dateUtc": "2026-12-01", "exitReason": "STOP_AUTO", "ratio": 0.70, "solOut": 0.0349, "solIn": 0.05, "entryBasis": "confirmed" },
-    { "symbol": "RIPBUFFET", "dateUtc": "2026-12-01", "exitReason": "STOP_AUTO", "ratio": 0.43, "solOut": 0.0214, "solIn": 0.05, "entryBasis": "confirmed" }
+    { "symbol": "RIPBUFFET", "dateUtc": "2026-12-01", "exitReason": "STOP_AUTO", "ratio": 0.43, "solOut": 0.0214, "solIn": 0.05, "entryBasis": "confirmed" },
+    { "symbol": "q/acc", "dateUtc": "2026-12-03", "exitReason": "STOP_AUTO", "ratio": 0.69, "solOut": 0.0172, "solIn": 0.025, "entryBasis": "confirmed_halved_1_insider_net" },
+    { "symbol": "QEPE", "dateUtc": "2026-12-03", "exitReason": "EXIT_RUG_AUTO", "ratio": null, "solOut": 0.0244, "solIn": 0.025, "entryBasis": "confirmed_halved_1_insider_net" }
   ],
   "closedWithNoLoggedRatio": ["SNACC", "NIO", "FOOD_second_position"],
-  "winRateAllScoredTrades": { "wins": 2, "losses": 10, "total": 12, "winRatePct": 16.7 },
-  "confirmedAutoTradesNetSol": -0.027,
-  "confirmedAutoTradesWinLoss": { "wins": 2, "losses": 2, "winRatePct": 50 },
+  "winRateAllScoredTrades": { "wins": 2, "losses": 12, "total": 14, "winRatePct": 14.3 },
+  "confirmedAutoTradesNetSol": -0.0354,
+  "confirmedAutoTradesWinLoss": { "wins": 2, "losses": 4, "total": 6, "winRatePct": 33.3 },
+  "updatedAt2026-12-04": {
+    "note": "rows q/acc and QEPE added — bot kept trading after this file was first written 2026-12-03",
+    "liveBalanceSolReadOnlyRpc": 0.097607577,
+    "readAtUtc": "2026-12-03T22:08Z"
+  },
   "safetyGateActivity": {
-    "scanCycles": 1589,
-    "skipRug": 111,
-    "skipSafety": 38,
+    "scanCycles": 1773,
+    "skipRug": 123,
+    "skipSafety": 60,
     "skipAuto": 4,
     "skipX": 2,
-    "skipAth": 1,
+    "skipAth": 2,
     "skipSerial": 0
   }
 }
