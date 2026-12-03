@@ -1,0 +1,23 @@
+{
+  "name": "memetrader-signals",
+  "version": "0.1.0",
+  "description": "The real signal-check and sizing logic from memetrader, the owner's live, real-money Solana meme-coin trading bot — plus a dedicated, tested CoinGecko Onchain DEX & Pools API (GeckoTerminal) client.",
+  "type": "module",
+  "license": "MIT",
+  "bin": {
+    "memetrader-signals": "./dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc -p .",
+    "test": "vitest run test/evaluate.test.ts test/sizing.test.ts",
+    "test:live": "vitest run test/geckoterminal.live.test.ts",
+    "test:all": "vitest run",
+    "cli": "tsx src/cli.ts"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.2",
+    "tsx": "^4.19.2",
+    "vitest": "^2.1.8",
+    "@types/node": "^22.10.2"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "walletPublicAddress": "Hg5wCc2RCuYNS21inM7zyqk89buyms4b76wTNcqGw1mH",
+  "source": "~/.padre-bot/bot.log and ~/.padre-bot/trades.log, read 2026-12-03",
+  "firstRunUtc": "2026-11-11T22:41:23.323Z",
+  "liveBalanceSolAt2026-12-03": 0.10911175,
+  "solUsdPriceAt2026-12-03T08:11:50Z": 66.9,
+  "closedTradesWithLoggedRatio": [
+    { "symbol": "Max", "dateUtc": "2026-11-12", "exitReason": "STOP", "ratio": 0.64, "solOut": 0.0351, "entryBasis": "implied" },
+    { "symbol": "mihao", "dateUtc": "2026-11-12", "exitReason": "STOP", "ratio": 0.69, "solOut": 0.0346, "entryBasis": "implied" },
+    { "symbol": "HUNG", "dateUtc": "2026-11-12", "exitReason": "STOP", "ratio": 0.65, "solOut": 0.0323, "entryBasis": "implied" },
+    { "symbol": "TROLL", "dateUtc": "2026-11-12", "exitReason": "TIME_24H", "ratio": 0.93, "solOut": 0.0464, "entryBasis": "implied" },
+    { "symbol": "neet", "dateUtc": "2026-11-12", "exitReason": "TIME_24H", "ratio": 0.90, "solOut": 0.0450, "entryBasis": "implied" },
+    { "symbol": "DacityCoin", "dateUtc": "2026-11-12", "exitReason": "TIME_24H", "ratio": 0.84, "solOut": 0.0421, "entryBasis": "implied" },
+    { "symbol": "FOOD", "dateUtc": "2026-11-14", "exitReason": "STOP", "ratio": 0.69, "solOut": 0.0343, "entryBasis": "implied" },
+    { "symbol": "HOGE", "dateUtc": "2026-11-19", "exitReason": "STOP", "ratio": 0.70, "solOut": 0.1188, "entryBasis": "ambiguous_excluded_from_pnl_totals" },
+    { "symbol": "Santaball", "dateUtc": "2026-11-27", "exitReason": "TPSMALL_AUTO", "ratio": 1.18, "solOut": 0.0591, "solIn": 0.05, "entryBasis": "confirmed" },
+    { "symbol": "SICLA", "dateUtc": "2026-12-01", "exitReason": "TPSMALL_AUTO", "ratio": 1.15, "solOut": 0.0576, "solIn": 0.05, "entryBasis": "confirmed" },
+    { "symbol": "cleudia", "dateUtc": "2026-12-01", "exitReason": "STOP_AUTO", "ratio": 0.70, "solOut": 0.0349, "solIn": 0.05, "entryBasis": "confirmed" },
+    { "symbol": "RIPBUFFET", "dateUtc": "2026-12-01", "exitReason": "STOP_AUTO", "ratio": 0.43, "solOut": 0.0214, "solIn": 0.05, "entryBasis": "confirmed" }
+  ],
+  "closedWithNoLoggedRatio": ["SNACC", "NIO", "FOOD_second_position"],
+  "winRateAllScoredTrades": { "wins": 2, "losses": 10, "total": 12, "winRatePct": 16.7 },
+  "confirmedAutoTradesNetSol": -0.027,
+  "confirmedAutoTradesWinLoss": { "wins": 2, "losses": 2, "winRatePct": 50 },
+  "safetyGateActivity": {
+    "scanCycles": 1589,
+    "skipRug": 111,
+    "skipSafety": 38,
+    "skipAuto": 4,
+    "skipX": 2,
+    "skipAth": 1,
+    "skipSerial": 0
+  }
+}
