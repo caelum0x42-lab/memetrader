@@ -1,3 +1,8 @@
+**Recorded 2026-12-03** — final video at `assets/demo.mp4` (93s, silent,
+real terminal recording per this script, mint used:
+`38M2z4UCfZEkUHFzD48vhKQhFhNyRGto8pZbLjNipump`). See `SUBMISSION-DRAFT.md`
+for the paste-ready link.
+
 # Demo video script (terminal recording, no face needed, ~90-120s)
 
 Goal: show the real signal pipeline running against a real live token, and

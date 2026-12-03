@@ -54,4 +54,22 @@ https://github.com/caelum0x42-lab/memetrader
 
 ## Demo video
 
-[paste the uploaded video URL here once recorded — see `DEMO-SCRIPT.md`]
+**Recorded, 93s, silent terminal recording (real commands, real output, no
+voiceover — matches `DEMO-SCRIPT.md`'s own "no face/voice required" note),
+committed to this repo:**
+
+https://github.com/caelum0x42-lab/memetrader/blob/main/assets/demo.mp4
+
+(GitHub renders this inline as a playable video on that page. Direct file
+link, same content: https://github.com/caelum0x42-lab/memetrader/raw/main/assets/demo.mp4)
+
+What it shows, in order: `README.md`'s real opening section; the full real
+12-trade closed-trade table from `stats/real-trade-history.md` (2 wins, 10
+losses, 16.7% win rate, stated as-is); a live CLI run
+(`node dist/cli.js <mint>`) against a real, currently-trading Solana mint
+(`38M2z4UCfZEkUHFzD48vhKQhFhNyRGto8pZbLjNipump`, symbol JIMMY, picked live
+off GeckoTerminal's trending-pools endpoint right before recording) showing
+the real rugCheck/athGate/social JSON report; `npm run test:live` passing
+3/3 against CoinGecko's real Onchain DEX & Pools API with no mocks; `npm
+test` passing all 15 mocked logic tests; and `stats/safety-gate-activity.md`
+(156 real rejections against 12 real trades taken). Ends on the repo URL.
